@@ -71,7 +71,7 @@ await check("quiz: public room listed, second player joins, bot added, full game
   await a.waitForSelector("[data-a=start]");
   const code = await roomOf(a);
   await enter(b, "/demos/quiz/", "Bruno");
-  await b.waitForSelector(`[data-code=${code}]`, { timeout: 5000 });
+  await b.waitForSelector(`[data-code=${code}]`, { timeout: 20000 });
   await b.click(`[data-code=${code}]`);
   await a.waitForFunction(() => document.querySelectorAll("#lve-players li").length === 2);
   await a.selectOption("[data-setting=questions]", "5");
@@ -156,7 +156,7 @@ await check("lounge: invite link, chat, voice chat connects peer-to-peer (fake m
   await b.goto(url + "/demos/lounge/");
   await b.fill("#lve-name", "Bruno");
   await b.goto(url + "/demos/lounge/?room=" + code); // invitation link: name remembered -> joins directly
-  await b.waitForSelector(".stage canvas", { timeout: 5000 });
+  await b.waitForSelector(".stage canvas", { timeout: 20000 });
   await a.fill("#lve-chat-in", "Hello Bruno <script>alert(1)</script>");
   await a.press("#lve-chat-in", "Enter");
   await b.waitForFunction(() => document.getElementById("lve-chat").textContent.includes("Hello Bruno <script>"));
@@ -184,7 +184,7 @@ await check("reconnection: reloading the page puts the player back in the same r
   await b.click("[data-a=join]");
   await b.waitForSelector("#lve-players");
   await b.reload();
-  await b.waitForSelector("#lve-players", { timeout: 5000 });
+  await b.waitForSelector("#lve-players", { timeout: 20000 });
   assert(await roomOf(b) === code, "same room after reload");
   await a.waitForFunction(() => document.querySelectorAll("#lve-players .dot.on").length === 2);
   assert(!a.errors.length && !b.errors.length, [...a.errors, ...b.errors].join("; "));

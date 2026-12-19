@@ -5,6 +5,13 @@ Le plus récent en haut. Chaque entrée : ce qui a été fait, les décisions, l
 
 ---
 
+## 19/12/2026 — Étape 6 : publication (validée par le propriétaire)
+
+- Dépôt public créé : https://github.com/crypteck59-fr/la-veillee-engine (branche `main` + étiquette `v0.1.0`).
+- Premier passage de GitHub Actions : tests Node 20, 22 et 24 sous Linux ✅ ; tests navigateur Chrome 6/7 :
+  la démo Lounge dépassait un délai de 5 s (Linux sans carte graphique, 3D logicielle à 10 images/s).
+  Correction : délais d'attente des tests navigateur portés à 20 s ; actions GitHub passées en v5 (fin de Node 20 sur les serveurs GitHub).
+
 ## 19/12/2026 — Étape 5 : vérification point par point de la mission
 
 **Fait** (comparaison de la mission avec le livré, puis compléments)
