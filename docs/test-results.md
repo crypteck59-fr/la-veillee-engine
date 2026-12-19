@@ -70,8 +70,14 @@ installs only `three` and `ws`; the server starts and the LiveKit route is simpl
   The scanner was checked against planted fake secrets (it found all 4).
 - `npm run check:licenses`: 19 packages, all MIT, Apache-2.0, BSD-3-Clause or 0BSD.
 
+## Continuous integration (GitHub Actions)
+
+After publication (19 December 2026), the CI workflow passed on Ubuntu: `npm test`, secret scan and licence check on
+Node.js 20, 22 and 24, and the browser tests in Chrome with software WebGL (about 10 frames per second there: no GPU).
+The first run had one browser check failing on a 5-second wait, too short for software rendering; waits are now 20 s.
+
 ## Not tested yet
 
-- Linux / macOS and Node.js 20, 22, 24 (configured in CI, not run yet because nothing is published).
+- macOS.
 - Voice through a real LiveKit server; peer-to-peer voice across different networks (with or without TURN).
 - Real phones and tablets (only emulated), Firefox and Safari.

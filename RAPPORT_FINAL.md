@@ -1,6 +1,6 @@
 # Rapport final — La Veillée Engine v0.1.0
 
-Date : 19/12/2026 · Dossier : `Bureau\La Veillee Engine` · Dépôt git local, **rien de publié**.
+Date : 19/12/2026 · Dossier : `Bureau\La Veillee Engine` · **Publié** : https://github.com/crypteck59-fr/la-veillee-engine
 
 ## 1. Fonctionnalités qui marchent (testées)
 
@@ -29,7 +29,7 @@ ou un bot), Night Quiz (quiz chronométré, 20 questions écrites pour le projet
 - Vocal via un vrai serveur LiveKit : le code existe, mais je n'avais pas de serveur LiveKit pour ce projet → **non testé**.
 - Vocal pair-à-pair entre deux réseaux différents (seulement testé sur le même PC) ; pas de serveur TURN fourni.
 - Téléphones et tablettes : seulement **simulés** dans Edge (écran 390×844 tactile), pas essayés sur de vrais appareils.
-- Firefox, Safari, Linux, macOS : non testés ici (GitHub Actions testera Linux après publication).
+- Firefox, Safari, macOS : non testés. Linux : testé par GitHub Actions (tout passe).
 - Pas de spectateurs, pas d'équipes, pas de sauvegarde des parties (tout est en mémoire), pas de mode télé.
 - Pas publié sur npm (installation depuis GitHub).
 
@@ -100,8 +100,9 @@ http://127.0.0.1:3000/_dev?token=un-mot-de-passe-long .
 
 ## 8. État de la publication GitHub
 
-**Non publié.** Le compte `crypteck59-fr` est bien connecté sur ce PC. Le rapport `RAPPORT_PUBLICATION.md` attend ta
-validation. Après ton accord : création du dépôt public, envoi, vérification de GitHub Actions, release v0.1.0.
+**Publié le 19/12/2026 après ta validation** : dépôt public https://github.com/crypteck59-fr/la-veillee-engine, release v0.1.0
+(https://github.com/crypteck59-fr/la-veillee-engine/releases/tag/v0.1.0). GitHub Actions passe sous Linux (Node 20, 22, 24 + Chrome)
+après une correction (délai trop court pour la 3D sans carte graphique).
 
 ## 9. Candidature OpenAI
 
@@ -111,8 +112,8 @@ ajoutés après publication.
 
 ## 10. Prochaines étapes proposées
 
-1. Ta validation de la publication (rapport de publication).
-2. Après publication : vérifier GitHub Actions sous Linux, corriger si besoin.
+1. Envoyer le dossier OpenAI (`docs/openai-application.md`, liens remplis) quand tu veux.
+2. Partager le lien du dépôt.
 3. Essayer les démos sur ton téléphone et ta tablette (avec HTTPS pour le vocal).
 4. Tester le vocal avec ton serveur LiveKit existant (celui de La Veillée), dans un salon séparé, si tu le souhaites.
 5. Version 0.2 : spectateurs, messages temps réel plus légers, relance automatique du vocal (voir `ROADMAP.md`).

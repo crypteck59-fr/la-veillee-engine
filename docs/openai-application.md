@@ -3,7 +3,7 @@
 *Prepared for an application to an OpenAI programme supporting open-source projects. Draft, to be reviewed by the
 project owner before sending. All facts below are verifiable in the repository; no figure is estimated or invented.*
 
-**Repository:** https://github.com/crypteck59-fr/la-veillee-engine *(not published yet — link active after publication)*
+**Repository:** https://github.com/crypteck59-fr/la-veillee-engine
 **Licence:** MIT · **Version:** 0.1.0 (December 2026) · **Author:** La Veillée Production (one independent developer)
 
 ## 1. Vision
@@ -28,7 +28,7 @@ cleaned-up, documented core of that experience, free of the website's private co
 - **Privacy-friendly voice**: peer-to-peer by default (no third-party service needed), LiveKit when you self-host.
 - **Permissive licence** (MIT) and only permissively licensed dependencies (MIT, Apache-2.0, BSD).
 
-There are no users or contributors outside the author yet: the project has not been published.
+The project was published on 19 December 2026; there are no users or contributors outside the author yet.
 
 ## 3. Technical architecture
 
@@ -52,7 +52,7 @@ All of these are implemented and covered by automated tests ([test-results.md](t
 - Peer-to-peer voice chat (tested between two browsers), LiveKit token generation (unit-tested; not yet tested against
   a real LiveKit server).
 - Three.js toolkit: adaptive-quality renderer, procedural avatars with interpolation, animation system.
-- Developer dashboard, secret scanner, licence checker, CI workflow (not yet run on GitHub).
+- Developer dashboard, secret scanner, licence checker, GitHub Actions CI (passing on Linux with Node 20, 22, 24 and Chrome).
 - Four demos (social lounge with 3D campfire, 3D plaza, 3D Four in a Row, timed quiz) and a minimal example.
 
 Measured on the development PC: 1000 simulated clients in 250 rooms with a median round trip of 15 ms; 250 clients
@@ -90,6 +90,7 @@ kit, publication on npm, and a small library of open-source party games built on
 
 ## 7. Links
 
-- Repository: *to be added after publication*
-- Release v0.1.0: *to be added after publication*
+- Repository: https://github.com/crypteck59-fr/la-veillee-engine
+- Release v0.1.0: https://github.com/crypteck59-fr/la-veillee-engine/releases/tag/v0.1.0
+- Continuous integration: https://github.com/crypteck59-fr/la-veillee-engine/actions
 - Demo: run locally with `npm start` (no public hosted demo yet)

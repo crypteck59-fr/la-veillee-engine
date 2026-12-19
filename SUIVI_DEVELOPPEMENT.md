@@ -11,6 +11,8 @@ Le plus récent en haut. Chaque entrée : ce qui a été fait, les décisions, l
 - Premier passage de GitHub Actions : tests Node 20, 22 et 24 sous Linux ✅ ; tests navigateur Chrome 6/7 :
   la démo Lounge dépassait un délai de 5 s (Linux sans carte graphique, 3D logicielle à 10 images/s).
   Correction : délais d'attente des tests navigateur portés à 20 s ; actions GitHub passées en v5 (fin de Node 20 sur les serveurs GitHub).
+- Deuxième passage : tout au vert. Release v0.1.0 publiée (sur l'étiquette déjà envoyée ; la correction suivante ne touche que les tests).
+- Liens GitHub ajoutés dans le dossier OpenAI, les résultats de tests et le rapport final.
 
 ## 19/12/2026 — Étape 5 : vérification point par point de la mission
 
