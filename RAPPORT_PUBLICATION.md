@@ -7,9 +7,9 @@ Date : 19/12/2026.
 
 - Dépôt public `crypteck59-fr/la-veillee-engine` (le compte GitHub connecté sur ce PC est bien `crypteck59-fr`).
 - Description : *An open-source modular multiplayer game engine for immersive social and party games.*
-- Les 88 fichiers suivis par git (environ 2 Mo) : code (`src/`, `client/`, `demos/`, `examples/`), tests, scripts,
+- Les 92 fichiers suivis par git (environ 2 Mo) : code (`src/`, `client/`, `demos/`, `examples/`), tests, scripts,
   documentation, logo, 7 captures d'écran. **Pas** `node_modules/`, **pas** `.env`, **pas** `test-results/`.
-- Historique git : 5 commits environ (le dernier compte au moment de publier).
+- Historique git : 6 commits au moment de ce rapport.
 - Release `v0.1.0` avec les notes de `CHANGELOG.md`.
 
 ## 2. Sécurité
