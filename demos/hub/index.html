@@ -71,9 +71,10 @@ const coinFlip = defineGame({
   id: "coin-flip", name: "Coin Flip", minPlayers: 2, maxPlayers: 8,
   setup: () =&gt; ({ guesses: {} }),
   actions: {
-    guess(ctx, playerId, { side }) {
-      if (!["heads", "tails"].includes(side)) ctx.reject("Heads or tails?");
-      ctx.state.guesses[playerId] = side;
+    guess(ctx, playerId, data) {
+      if (ctx.status !== "playing") ctx.reject("Wait for the host to start.");
+      if (!["heads", "tails"].includes(data?.side)) ctx.reject("Heads or tails?");
+      ctx.state.guesses[playerId] = data.side;
       if (Object.keys(ctx.state.guesses).length === ctx.players.length) {
         const result = ctx.random.pick(["heads", "tails"]);
         for (const [id, g] of Object.entries(ctx.state.guesses)) if (g === result) ctx.addScore(id, 1);
