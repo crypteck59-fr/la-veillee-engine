@@ -58,7 +58,16 @@ All of these are implemented and covered by automated tests ([test-results.md](t
 Measured on the development PC: 1000 simulated clients in 250 rooms with a median round trip of 15 ms; 250 clients
 reconnecting at once were all back in their rooms in 0.25 s.
 
-Screenshots: `docs/screenshots/` (real captures made by the browser tests).
+Screenshots (real captures made by the browser tests, `docs/screenshots/`):
+
+| Lounge — voice chat around a 3D campfire | Plaza — real-time 3D avatars |
+|---|---|
+| ![Lounge](screenshots/lounge.png) | ![Plaza](screenshots/plaza.png) |
+| **Four in a Row — 3D board against a bot** | **Night Quiz — timed questions** |
+| ![Four in a Row](screenshots/board.png) | ![Night Quiz](screenshots/quiz.png) |
+
+Demonstrations: run `npm start` and open the four demos from the home page; `examples/coin-flip` is the smallest complete game.
+Component analysis of the original website: [analysis.md](analysis.md).
 
 ## 5. Use of AI coding tools, and of Codex
 

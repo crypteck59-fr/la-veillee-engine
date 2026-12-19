@@ -7,10 +7,10 @@ Date : 19/12/2026.
 
 - Dépôt public `crypteck59-fr/la-veillee-engine` (le compte GitHub connecté sur ce PC est bien `crypteck59-fr`).
 - Description : *An open-source modular multiplayer game engine for immersive social and party games.*
-- Les 92 fichiers suivis par git (environ 2 Mo) : code (`src/`, `client/`, `demos/`, `examples/`), tests, scripts,
+- Environ 95 fichiers suivis par git (environ 2 Mo) : code (`src/`, `client/`, `demos/`, `examples/`), tests, scripts,
   documentation, logo, 7 captures d'écran. **Pas** `node_modules/`, **pas** `.env`, **pas** `test-results/`.
-- Historique git : 6 commits au moment de ce rapport.
-- Release `v0.1.0` avec les notes de `CHANGELOG.md`.
+- Historique git : 7 commits au moment de ce rapport.
+- Release `v0.1.0` avec les notes de `docs/releases/v0.1.0.md` (étiquette git `v0.1.0` déjà créée en local).
 
 ## 2. Sécurité
 
@@ -66,7 +66,7 @@ je peux réécrire l'historique local (rien n'est encore en ligne, donc sans ris
 1. Créer le dépôt public `crypteck59-fr/la-veillee-engine` avec la description ci-dessus.
 2. Envoyer la branche `main`.
 3. Vérifier que GitHub Actions passe (et corriger si besoin, avec ton accord pour republier).
-4. Créer la release `v0.1.0` (tag + notes du CHANGELOG).
+4. Envoyer l'étiquette `v0.1.0` et créer la release avec `docs/releases/v0.1.0.md`.
 5. Ajouter les liens dans `docs/openai-application.md`.
 
 **Question :** tu valides la création du dépôt public crypteck59-fr/la-veillee-engine et la publication de la release v0.1.0 ?

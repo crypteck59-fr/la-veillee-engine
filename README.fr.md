@@ -68,7 +68,7 @@ Voir l'exemple [`examples/coin-flip`](examples/coin-flip) (pile ou face, avec pa
 
 ## Documentation
 
-- [Installation](docs/installation.md) · [Premier jeu](docs/first-game.md) · [Référence de l'API](docs/api.md) · [Architecture](docs/architecture.md)
+- [Installation](docs/installation.md) · [Premier jeu](docs/first-game.md) · [Référence de l'API](docs/api.md) · [Architecture](docs/architecture.md) · [Analyse des composants de La Veillée](docs/analysis.md)
 - [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md) · [Journal des versions](CHANGELOG.md) · [Feuille de route](ROADMAP.md)
 
 ## Tests

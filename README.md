@@ -96,6 +96,7 @@ Step-by-step guide: [docs/first-game.md](docs/first-game.md).
 - [Your first game](docs/first-game.md) — step by step
 - [API reference](docs/api.md) — server, game context, protocol, client SDK, 3D toolkit
 - [Architecture](docs/architecture.md) — modules and design decisions
+- [Analysis](docs/analysis.md) — which La Veillée components were reused, rewritten or excluded
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 ## Tests

@@ -5,6 +5,18 @@ Le plus récent en haut. Chaque entrée : ce qui a été fait, les décisions, l
 
 ---
 
+## 19/12/2026 — Étape 5 : vérification point par point de la mission
+
+**Fait** (comparaison de la mission avec le livré, puis compléments)
+- `docs/analysis.md` : analyse écrite des 11 composants demandés (où ils sont dans La Veillée, repris / réécrit / exclu, et pourquoi).
+  Exclus faute de licence établie : modèles glTF du site (`static/3d/modeles/`, licence non notée), sons du site.
+- `docs/releases/v0.1.0.md` : notes de la release, prêtes pour GitHub. Étiquette git **locale** `v0.1.0` (rien d'envoyé).
+- Dossier OpenAI : captures d'écran intégrées, lien vers l'analyse.
+
+**Tests** : `npm test` et `npm run check:secrets` relancés après ces changements (voir le commit).
+
+**Reste à faire** : la validation du propriétaire pour publier (inchangé).
+
 ## 19/12/2026 — Étapes 2 à 4 : client, démos, tests, documentation, rapports
 
 **Fait**
