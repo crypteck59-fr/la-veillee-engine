@@ -1,0 +1,55 @@
+{
+  "name": "la-veillee-engine",
+  "version": "0.1.0",
+  "description": "An open-source modular multiplayer game engine for immersive social and party games.",
+  "license": "MIT",
+  "author": "La Veillée Production",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./sdk": "./src/sdk/index.js",
+    "./client/*": "./client/*"
+  },
+  "files": [
+    "src",
+    "client",
+    "README.md",
+    "README.fr.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node demos/server.js",
+    "dev": "node --watch demos/server.js",
+    "test": "node --test test/unit/ test/integration/",
+    "test:unit": "node --test test/unit/",
+    "test:integration": "node --test test/integration/",
+    "test:e2e": "node test/e2e/run.js",
+    "perf": "node test/perf/load.js",
+    "check:secrets": "node scripts/check-secrets.js",
+    "check:licenses": "node scripts/check-licenses.js",
+    "screenshots": "node scripts/screenshots.js"
+  },
+  "keywords": [
+    "multiplayer",
+    "game-engine",
+    "websocket",
+    "threejs",
+    "party-games",
+    "webrtc",
+    "livekit"
+  ],
+  "dependencies": {
+    "three": "0.160.0",
+    "ws": "8.18.0"
+  },
+  "optionalDependencies": {
+    "livekit-client": "2.26.3"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}
