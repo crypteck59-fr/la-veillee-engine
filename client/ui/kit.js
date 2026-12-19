@@ -108,6 +108,7 @@ export function createGameShell(o) {
     history.replaceState(null, "", location.pathname + "?room=" + v.code);
     drawBar(v); drawPlayers(v);
     o.renderGame(v, gameEl, ctx);
+    tickTimer(); // fill countdowns (#lve-timeleft) drawn by the game at once
   }
 
   // only touch the DOM when the HTML really changed (real-time games send many views)

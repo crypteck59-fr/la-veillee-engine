@@ -5,6 +5,39 @@ Le plus récent en haut. Chaque entrée : ce qui a été fait, les décisions, l
 
 ---
 
+## 19/12/2026 — Étapes 2 à 4 : client, démos, tests, documentation, rapports
+
+**Fait**
+- Client navigateur : Renderer 3D (Three.js 0.160, qualité adaptative, pause onglet caché), scene-kit (lumières de nuit,
+  sol, étoiles, feu de camp, caméra orbitale), Avatar System (avatars procéduraux, étiquettes, émoticônes, lissage),
+  Animation System (interpolations, courbes, amortissement, mouvements), client vocal (WebRTC pair-à-pair + LiveKit),
+  kit d'interface (accueil, liste des salons, salle d'attente, chat, vocal, invitation).
+- 4 pages de démo (Lounge, Plaza, Four in a Row, Night Quiz), page d'accueil, logo original bleu nuit et or.
+- Exemple minimal `examples/coin-flip` (repris dans le guide et testé automatiquement).
+- Scripts : `check-secrets` (fichiers + historique git), `check-licenses`, `screenshots` ; GitHub Actions (`ci.yml`).
+- Documentation : README anglais/français, installation, premier jeu, API, architecture, résultats de tests,
+  CONTRIBUTING, SECURITY, CHANGELOG, ROADMAP, CREDITS, dossier OpenAI (anglais).
+- `RAPPORT_PUBLICATION.md` (à valider) et `RAPPORT_FINAL.md`.
+
+**Décisions techniques**
+- Pages de démo : une identité par onglet (`sessionStorage`) pour pouvoir jouer seul avec deux onglets.
+- Le kit d'interface ne réécrit le HTML que s'il a changé (Plaza envoie 15 vues par seconde ; sinon les clics se perdaient).
+- Tests navigateur avec `playwright-core` et l'Edge installé (aucun navigateur téléchargé) ; vraie carte graphique
+  sous Windows, WebGL logiciel ailleurs (CI).
+- Pas de Dockerfile : non testable ici, donc pas livré (feuille de route).
+
+**Tests réellement lancés** (détails : `docs/test-results.md`)
+- `npm test` : 34/34. Tests navigateur : 8/8. Copie vierge : 34/34 + 7/7. Charge : 400 et 1 000 clients.
+- Secrets : rien trouvé ; le scanner a été vérifié avec 4 faux secrets. Licences : 19 paquets permissifs.
+
+**Bugs corrigés** : voir `RAPPORT_FINAL.md` §4 (6 corrections).
+
+**Reste à faire**
+- Attendre la validation du propriétaire avant de publier sur GitHub (`RAPPORT_PUBLICATION.md`).
+- Après publication : vérifier GitHub Actions (Linux, Node 20/22/24, Chrome), compléter les liens du dossier OpenAI.
+- Non testé : vrai serveur LiveKit, vocal entre deux réseaux, vrais téléphones/tablettes, Firefox/Safari.
+- Bugs connus : connexion vocale P2P échouée non relancée ; bot qui ne réessaie pas une action refusée pendant une pause.
+
 ## 19/12/2026 — Étape 1 : cœur du moteur (serveur)
 
 **Fait**
