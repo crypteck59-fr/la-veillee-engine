@@ -33,8 +33,8 @@ test("game session: lifecycle, actions, views and hidden state", () => {
   let broadcasts = 0;
   const game = defineGame({
     id: "secret", minPlayers: 2,
-    setup: () => ({ secret: 42, guesses: {} }),
-    actions: { guess(ctx, id, d) { if (ctx.status !== "playing") ctx.reject("not now"); ctx.state.guesses[id] = d.n; if (d.n === ctx.state.secret) { ctx.addScore(id, 10); ctx.end({ winner: id }); } } },
+    setup: () => ({ secret: "s3cr3t-answer", guesses: {} }),
+    actions: { guess(ctx, id, d) { if (ctx.status !== "playing") ctx.reject("not now"); ctx.state.guesses[id] = d.n; if (d.n === "s3cr3t-answer" && ctx.state.secret === d.n) { ctx.addScore(id, 10); ctx.end({ winner: id }); } } },
     view: (ctx, id) => ({ mine: ctx.state.guesses[id] ?? null }),
   });
   const room = fakeRoom(2);
@@ -48,8 +48,8 @@ test("game session: lifecycle, actions, views and hidden state", () => {
   s.act("p1", "guess", { n: 7 });
   const v = s.viewFor("p1");
   assert.equal(v.view.mine, 7);
-  assert.equal(JSON.stringify(v).includes("42"), false, "secret must never be in a view");
-  s.act("p0", "guess", { n: 42 });
+  assert.equal(JSON.stringify(v).includes("s3cr3t"), false, "secret must never be in a view");
+  s.act("p0", "guess", { n: "s3cr3t-answer" });
   assert.equal(s.status, "ended");
   assert.equal(s.viewFor("p0").results.winner, "p0");
   assert.equal(room.players.get("p0").score, 10);

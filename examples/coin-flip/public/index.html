@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coin Flip</title>
+<style>body{font:16px system-ui,sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem;background:#0b1430;color:#eef1fb}button{font:inherit;margin:.2rem;padding:.5rem 1rem}input{font:inherit;padding:.4rem}</style></head>
+<body>
+<h1>🪙 Coin Flip</h1>
+<div id="app">Connecting…</div>
+<script type="module">
+  // Minimal page using only the client SDK (no UI kit).
+  import { EngineClient, escapeHtml as esc, tabStorage } from "/engine/engine-client.js";
+  const client = new EngineClient({ game: "coin-flip", storage: tabStorage() });
+  const app = document.getElementById("app");
+  client.on("home", () => {
+    app.innerHTML = `<p><input id="name" placeholder="Your name"> <button id="create">Create a room</button></p>
+      <p><input id="code" placeholder="CODE" size="5"> <button id="join">Join</button></p>`;
+    document.getElementById("create").onclick = () => client.create({ name: document.getElementById("name").value });
+    document.getElementById("join").onclick = () => client.join(document.getElementById("code").value, document.getElementById("name").value);
+  });
+  client.on("view", (v) => {
+    const players = v.players.map((p) => `${esc(p.name)} (${p.score})`).join(", ");
+    let body = "";
+    if (v.status === "lobby") body = v.isHost ? `<button id="bot">Add a bot</button> <button id="start">Start</button>` : "Waiting for the host…";
+    if (v.status === "playing") body = v.view.myGuess ? `You said ${v.view.myGuess}. ${v.view.guessed}/${v.players.length} guessed.` : `<button data-side="heads">Heads</button><button data-side="tails">Tails</button>`;
+    if (v.status === "ended") body = `It was <b>${v.results.result}</b>! ` + (v.isHost ? `<button id="again">Again</button>` : "");
+    app.innerHTML = `<p>Room <b>${v.code}</b> · ${players}</p><p>${body}</p>`;
+    app.querySelectorAll("[data-side]").forEach((b) => (b.onclick = () => client.act("guess", { side: b.dataset.side })));
+    document.getElementById("bot")?.addEventListener("click", () => client.addBots(1));
+    document.getElementById("start")?.addEventListener("click", () => client.start());
+    document.getElementById("again")?.addEventListener("click", () => client.restart());
+  });
+  client.on("error", (m) => alert(m.message));
+  client.connect();
+</script>
+</body>
+</html>

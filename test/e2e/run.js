@@ -31,7 +31,9 @@ const { url } = await engine.listen(0, "127.0.0.1");
 const browser = await chromium.launch({
   channel: process.env.E2E_BROWSER === "chrome" ? "chrome" : "msedge",
   headless: process.env.E2E_HEADED !== "1",
-  args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required", "--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=d3d11"],
+  args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required",
+    // Windows: use the real GPU; elsewhere (CI servers without GPU): software WebGL
+    ...(process.platform === "win32" ? ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=d3d11"] : ["--enable-unsafe-swiftshader"])],
 });
 console.log(`E2E on ${url} with ${browser.browserType().name()} ${browser.version()}`);
 
@@ -224,7 +226,7 @@ if (SHOOT) {
 await browser.close();
 await engine.close();
 const failed = results.filter((r) => !r.ok);
-const summary = { date: new Date().toISOString(), browser: "msedge", passed: results.length - failed.length, failed: failed.length, plazaFps, results };
+const summary = { date: new Date().toISOString(), browser: `${browser.browserType().name()} ${process.env.E2E_BROWSER || "msedge"}`, passed: results.length - failed.length, failed: failed.length, plazaFps, results };
 mkdirSync(join(here, "..", "..", "test-results"), { recursive: true });
 writeFileSync(join(here, "..", "..", "test-results", "e2e.json"), JSON.stringify(summary, null, 2));
 console.log(`\n${summary.passed} passed, ${summary.failed} failed. Plaza frame rate in the test browser: ${plazaFps}`);
