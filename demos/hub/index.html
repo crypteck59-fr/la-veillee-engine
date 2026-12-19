@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Veillée Engine — open-source multiplayer engine for social games</title>
+<meta name="description" content="An open-source modular multiplayer game engine for immersive social and party games.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/engine/ui/kit.css">
+<style>
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; padding: 3rem 0 2rem; }
+  .hero img { width: 150px; height: 150px; filter: drop-shadow(0 10px 30px rgba(232,184,74,.25)); }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); letter-spacing: .04em; margin: 0; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { font-size: 1.15rem; max-width: 46rem; color: var(--muted); }
+  @media (max-width: 640px) { .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; } }
+  .demos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .demo { display: flex; flex-direction: column; text-decoration: none; color: inherit; overflow: hidden; padding: 0; transition: transform .2s, border-color .2s; }
+  .demo:hover, .demo:focus-visible { transform: translateY(-3px); border-color: var(--gold); }
+  .demo .shot { aspect-ratio: 16/10; background: var(--night-0) center/cover no-repeat; border-bottom: 1px solid var(--line); }
+  .demo .body { padding: .9rem 1rem 1.1rem; }
+  .demo h3 { margin: 0 0 .3rem; color: var(--gold-2); }
+  .demo p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .features { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1rem; }
+  .feature b { display: block; color: var(--gold-2); margin-bottom: .2rem; }
+  .feature { font-size: .95rem; color: var(--muted); }
+  pre { background: var(--night-0); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; overflow: auto; font-size: .88rem; color: #dfe5ff; }
+  section { margin-top: 2.2rem; }
+  .tip { font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="lve-header"><a class="brand" href="/"><img src="/assets/logo.svg" alt="">LA VEILLÉE ENGINE</a><span class="sp"></span><span class="chip gold">v0.1.0</span></header>
+<main class="lve-main">
+  <div class="hero">
+    <img src="/assets/logo.svg" alt="La Veillée Engine logo">
+    <div>
+      <h1>LA VEILLÉE <span>ENGINE</span></h1>
+      <p>An open-source, modular multiplayer engine for immersive social and party games. Rooms, reconnection, game phases, bots, voice chat and a Three.js toolkit, in plain JavaScript with no build step.</p>
+    </div>
+  </div>
+
+  <h2>Try the demos</h2>
+  <p class="tip">Tip: open a demo in two browser tabs (or on your phone on the same network) to play with yourself. Each tab is a separate player.</p>
+  <div class="demos">
+    <a class="card demo" href="/demos/lounge/"><div class="shot" style="background-image:url(/docs/screenshots/lounge.png)"></div><div class="body"><h3>🔥 Lounge</h3><p>Public and private rooms, chat, emotes, voice chat around a 3D campfire.</p></div></a>
+    <a class="card demo" href="/demos/plaza/"><div class="shot" style="background-image:url(/docs/screenshots/plaza.png)"></div><div class="body"><h3>🧭 Plaza</h3><p>Walk around in 3D with other players. Real-time, server-authoritative movement.</p></div></a>
+    <a class="card demo" href="/demos/board/"><div class="shot" style="background-image:url(/docs/screenshots/board.png)"></div><div class="body"><h3>🟡 Four in a Row</h3><p>An interactive 3D board game with turns, timers and a bot opponent.</p></div></a>
+    <a class="card demo" href="/demos/quiz/"><div class="shot" style="background-image:url(/docs/screenshots/quiz.png)"></div><div class="body"><h3>❓ Night Quiz</h3><p>A timed quiz with hidden answers, scoring and bots to play solo.</p></div></a>
+  </div>
+
+  <section>
+    <h2>What's inside</h2>
+    <div class="features">
+      <div class="card feature"><b>Rooms</b>4-letter codes, public room list, private rooms, host controls, kick.</div>
+      <div class="card feature"><b>Reconnection</b>Signed session tokens; seats are kept while a player reconnects.</div>
+      <div class="card feature"><b>Game state</b>Lobby → playing → ended, phases with pausable timers, per-player views.</div>
+      <div class="card feature"><b>Real-time</b>Optional tick loop (up to 60 Hz) that only sends changes.</div>
+      <div class="card feature"><b>Bots</b>Computer players that see what humans see and use the same protocol.</div>
+      <div class="card feature"><b>Voice</b>Peer-to-peer WebRTC out of the box, LiveKit when configured.</div>
+      <div class="card feature"><b>3D toolkit</b>Three.js renderer with adaptive quality, procedural avatars and animations.</div>
+      <div class="card feature"><b>Developer tools</b>Token-protected dashboard to inspect rooms and add bots.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A game in a few lines</h2>
+<pre><code>import { createEngine, defineGame } from "la-veillee-engine";
+
+const coinFlip = defineGame({
+  id: "coin-flip", name: "Coin Flip", minPlayers: 2, maxPlayers: 8,
+  setup: () =&gt; ({ guesses: {} }),
+  actions: {
+    guess(ctx, playerId, { side }) {
+      if (!["heads", "tails"].includes(side)) ctx.reject("Heads or tails?");
+      ctx.state.guesses[playerId] = side;
+      if (Object.keys(ctx.state.guesses).length === ctx.players.length) {
+        const result = ctx.random.pick(["heads", "tails"]);
+        for (const [id, g] of Object.entries(ctx.state.guesses)) if (g === result) ctx.addScore(id, 1);
+        ctx.end({ result });
+      }
+    },
+  },
+  view: (ctx, playerId) =&gt; ({ myGuess: ctx.state.guesses[playerId] ?? null }),
+});
+
+await createEngine({ games: [coinFlip] }).listen(3000);</code></pre>
+  </section>
+</main>
+<footer class="footer">La Veillée Engine · MIT licence · La Veillée Production</footer>
+</body>
+</html>

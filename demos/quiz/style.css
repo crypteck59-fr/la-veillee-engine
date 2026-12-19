@@ -1,0 +1,18 @@
+.quiz { padding: 1.2rem 1.3rem 1.5rem; min-height: 340px; }
+.quiz .big { font-size: 3.5rem; margin: .5rem 0; text-align: center; }
+.quiz .q { font-size: clamp(1.2rem, 3vw, 1.6rem); color: var(--text); margin: .3rem 0 1rem; }
+.choices { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.choice { font: inherit; text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; padding: .9rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: rgba(7,13,34,.6); color: var(--text); cursor: pointer; }
+.choice:hover:not(:disabled) { border-color: var(--gold); }
+.choice .l { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--night-3); color: var(--gold-2); font-weight: 800; }
+.choice small { width: 100%; color: var(--muted); }
+.choice.sel { border-color: var(--gold); background: rgba(232,184,74,.15); }
+.choice.ok { border-color: var(--ok); background: rgba(95,211,155,.18); }
+.choice.bad { border-color: var(--bad); background: rgba(255,139,139,.15); }
+.choice.dim { opacity: .55; }
+.choice:disabled { cursor: default; }
+.gain { font-size: 1.2rem; color: var(--gold-2); margin-top: 1rem; }
+.ranking { list-style: none; padding: 0; display: grid; gap: .5rem; font-size: 1.1rem; }
+.ranking li { padding: .6rem .9rem; border-radius: 10px; background: rgba(7,13,34,.55); border: 1px solid var(--line); display: flex; gap: .6rem; align-items: center; }
+.ranking li b { margin-left: auto; color: var(--gold-2); }
+.ranking li.me { border-color: var(--gold); }
